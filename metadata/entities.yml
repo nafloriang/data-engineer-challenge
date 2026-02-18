@@ -1,0 +1,13 @@
+entities:
+  - name: users
+    api_endpoint: https://jsonplaceholder.typicode.com/users
+    stage_path: users/
+    landing_table: LANDING_USERS
+    pipe_name: PIPE_INGEST_USERS
+    business_key: id
+  - name: posts
+    api_endpoint: https://jsonplaceholder.typicode.com/posts
+    stage_path: posts/
+    landing_table: LANDING_POSTS
+    pipe_name: PIPE_INGEST_POSTS
+    business_key: id

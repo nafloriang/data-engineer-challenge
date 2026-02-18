@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: hub_user
+    columns:
+      - name: HK_USER_H
+        tests: [not_null, unique]
+  - name: hub_post
+    columns:
+      - name: HK_POST_H
+        tests: [not_null, unique]
+  - name: link_user_post
+    columns:
+      - name: HK_USER_POST_L
+        tests: [not_null, unique]
+      - name: HK_USER_H
+        tests:
+          - relationships:
+              to: ref('hub_user')
+              field: HK_USER_H
+      - name: HK_POST_H
+        tests:
+          - relationships:
+              to: ref('hub_post')
+              field: HK_POST_H

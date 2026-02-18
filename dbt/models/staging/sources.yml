@@ -1,0 +1,34 @@
+version: 2
+
+sources:
+  - name: landing
+    database: PLATFORM_DB
+    schema: LANDING
+    tables:
+      - name: LANDING_USERS
+      - name: LANDING_POSTS
+
+models:
+  - name: stg_users
+    description: Parsed and typed user records from landing zone.
+    columns:
+      - name: user_id
+        tests:
+          - not_null
+          - unique
+      - name: hk_user_h
+        tests:
+          - not_null
+  - name: stg_posts
+    description: Parsed and typed post records from landing zone.
+    columns:
+      - name: post_id
+        tests:
+          - not_null
+          - unique
+      - name: user_id
+        tests:
+          - not_null
+      - name: hk_post_h
+        tests:
+          - not_null
