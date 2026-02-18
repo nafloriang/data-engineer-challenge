@@ -1,0 +1,20 @@
+name: data_platform_poc
+version: 1.0.0
+config-version: 2
+
+profile: platform_db
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+
+models:
+  data_platform_poc:
+    staging:
+      +schema: STAGING
+      +materialized: view
+    raw_vault:
+      +schema: DV_RAW
+      +materialized: incremental
+      +on_schema_change: sync_all_columns
